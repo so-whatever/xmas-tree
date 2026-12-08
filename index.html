@@ -411,7 +411,7 @@ function placeholder(i){const cv=document.createElement('canvas');cv.width=cv.he
 function cardTex(img,label){const cv=document.createElement('canvas');cv.width=360;cv.height=430;const x=cv.getContext('2d');
  x.fillStyle='#f6f1e7';x.fillRect(0,0,360,430);const w=img.width||400,h=img.height||400,s=Math.max(330/w,340/h),sw=330/s,sh=340/s;
  x.drawImage(img,(w-sw)/2,(h-sh)/2,sw,sh,15,15,330,340);x.fillStyle='#4a423a';x.textAlign='center';x.font='30px "Noto Serif SC",serif';x.fillText(label,180,402);
- const t=new THREE.CanvasTexture(cv);t.anisotropy=4;return t}
+ const t=new THREE.CanvasTexture(cv);t.generateMipmaps=false;t.minFilter=THREE.LinearFilter;return t}
 const loadImg=src=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=src});
 const NC=26;
 const cards=Array.from({length:NC},(_,i)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({transparent:true,opacity:0,depthWrite:false,depthTest:false,fog:false}));scene.add(s);return{s,k:i,flip:-1,next:6+R()*6}});
